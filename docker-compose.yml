@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - PROVIDER=${PROVIDER:-BRASIL_API}
+      - CacheExpirationMinutes=30
+      - ASPNETCORE_ENVIRONMENT=Production
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: unless-stopped
